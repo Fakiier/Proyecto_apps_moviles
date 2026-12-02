@@ -22,10 +22,13 @@ import com.example.appcloro_grupojrcc.data.model.calcularEstado
 import com.example.appcloro_grupojrcc.ui.theme.AppCloro_GrupoJRCCTheme
 import com.example.appcloro_grupojrcc.ui.theme.color
 import com.example.appcloro_grupojrcc.ui.viewmodel.CloroViewModel
+import androidx.compose.runtime.LaunchedEffect
+import com.example.appcloro_grupojrcc.ui.viewmodel.ClimaViewModel
 
 @Composable
 fun PuntosScreen(
     viewModel: CloroViewModel = viewModel(),
+    climaVm: ClimaViewModel = viewModel(),
     onPuntoClick: (Int) -> Unit = {},
     onCerrarSesion: () -> Unit = {},
     onAlertas: () -> Unit = {},
@@ -38,6 +41,8 @@ fun PuntosScreen(
 ) {
     val puntos by viewModel.puntos.collectAsStateWithLifecycle()
     val usuario by viewModel.usuario.collectAsStateWithLifecycle()
+    val clima by climaVm.texto.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { climaVm.cargar() }
 
     val visibles = puntos.filter { p -> usuario?.granjas?.contains(p.granja) == true }
     val porGranja = visibles.groupBy { it.granja }
@@ -61,6 +66,11 @@ fun PuntosScreen(
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
                     border = BorderStroke(1.dp, Color.White)
                 ) { Text("Salir") }
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth()) {
+                Text(clima, Modifier.padding(16.dp))
             }
         }
         item {
