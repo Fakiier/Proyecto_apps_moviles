@@ -19,4 +19,8 @@ object Rutas {
 
     const val PANEL = "panel"
 
+    const val ESTADISTICAS = "estadisticas"
+
+    const val GESTION_PUNTOS = "gestion_puntos"
+
 }

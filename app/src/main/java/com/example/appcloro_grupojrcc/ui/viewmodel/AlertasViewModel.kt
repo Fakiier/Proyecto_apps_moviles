@@ -66,6 +66,9 @@ class AlertasViewModel(
         if (ui.bloqueo != null) return
         viewModelScope.launch { alertasRepo.cerrar(alertaId, por) }
     }
+
+    fun eliminarAccion(id: Int) { viewModelScope.launch { alertasRepo.eliminarAccion(id) } }
+
 }
 
 class AlertasViewModelFactory(private val app: Application) : ViewModelProvider.Factory {

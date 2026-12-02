@@ -172,6 +172,7 @@ fun AccionScreen(
                                     modifier = Modifier.fillMaxWidth().height(120.dp)
                                 )
                             }
+                            TextButton(onClick = { alertasVm.eliminarAccion(a.id) }) { Text("Eliminar") }
                         }
                     }
                 }

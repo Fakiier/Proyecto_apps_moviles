@@ -50,4 +50,7 @@ class AlertasRepositoryRoom(
         alertaDao.cerrar(alertaId, System.currentTimeMillis(), por)
         accionDao.marcarDeAlerta(alertaId, EstadoResolucion.RESUELTA)
     }
+
+    override suspend fun eliminarAccion(id: Int) {}
+
 }

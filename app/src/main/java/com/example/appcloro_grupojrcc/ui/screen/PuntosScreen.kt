@@ -30,10 +30,11 @@ fun PuntosScreen(
     onCerrarSesion: () -> Unit = {},
     onAlertas: () -> Unit = {},
     onPanel: () -> Unit = {},
+    onGestionPuntos: () -> Unit = {},
     ultimas: List<Medicion> = emptyList(),
     pendientes: Int = 0,
     sincronizando: Boolean = false,
-    onSincronizar: () -> Unit = {}
+    onSincronizar: () -> Unit = {},
 ) {
     val puntos by viewModel.puntos.collectAsStateWithLifecycle()
     val usuario by viewModel.usuario.collectAsStateWithLifecycle()
@@ -73,6 +74,11 @@ fun PuntosScreen(
                 }
             }
         }
+        if (usuario?.rol == Rol.JEFATURA) {
+            item {
+                Button(onClick = onGestionPuntos) { Text("Gestionar puntos") }
+            }
+        }
         if (pendientes > 0) {
             item { Text("Mediciones pendientes de sincronizar: $pendientes") }
         }
@@ -108,7 +114,7 @@ fun PuntosScreenPreview() {
     val vm = CloroViewModel().apply { iniciarSesion("jefatura@cloro.cl", "1234") }
     AppCloro_GrupoJRCCTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            PuntosScreen(vm)
+            PuntosScreen(vm,)
         }
     }
 }

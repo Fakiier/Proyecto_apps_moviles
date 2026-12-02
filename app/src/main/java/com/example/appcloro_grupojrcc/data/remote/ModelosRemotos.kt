@@ -14,3 +14,11 @@ data class NuevaMedicionRemota(
     val fechaMillis: Long,
     val registradoPor: String
 )
+
+data class PuntoRemoto(
+    val id: Int? = null,
+    val codigo: String,
+    val granja: String,
+    val nombre: String,
+    val tipo: String
+)

@@ -17,4 +17,8 @@ interface AccionDao {
 
     @Query("UPDATE acciones SET estado = :estado WHERE alertaId = :alertaId")
     suspend fun marcarDeAlerta(alertaId: Int, estado: EstadoResolucion)
+
+    @Query("DELETE FROM acciones WHERE id = :id")
+    suspend fun eliminar(id: Int)
+
 }

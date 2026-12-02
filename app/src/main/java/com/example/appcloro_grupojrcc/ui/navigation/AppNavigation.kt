@@ -32,6 +32,7 @@ import android.widget.Toast
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.appcloro_grupojrcc.ui.screen.GestionPuntosScreen
 
 @Composable
 fun AppNavigation(){
@@ -97,6 +98,7 @@ fun AppNavigation(){
                 },
                 onAlertas = { nav.navigate(Rutas.ALERTAS) },
                 onPanel = { nav.navigate(Rutas.PANEL) },
+                onGestionPuntos = { nav.navigate(Rutas.GESTION_PUNTOS) },
                 ultimas = ultimas,
                 pendientes = pendientes,
                 sincronizando = sincronizando,
@@ -153,6 +155,9 @@ fun AppNavigation(){
         }
         composable(Rutas.PANEL) {
             PanelJefaturaScreen(panelVm, onVolver = { nav.popBackStack() })
+        }
+        composable(Rutas.GESTION_PUNTOS) {
+            GestionPuntosScreen(onVolver = { nav.popBackStack() })
         }
     }
 }

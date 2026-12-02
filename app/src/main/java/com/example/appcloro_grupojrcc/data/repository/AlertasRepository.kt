@@ -11,4 +11,7 @@ interface AlertasRepository {
     suspend fun generarSiCorresponde(medicion: Medicion): Boolean
     suspend fun registrarAccion(accion: AccionCorrectiva)
     suspend fun cerrar(alertaId: Int, por: String)
+
+    suspend fun eliminarAccion(id: Int)
+
 }
