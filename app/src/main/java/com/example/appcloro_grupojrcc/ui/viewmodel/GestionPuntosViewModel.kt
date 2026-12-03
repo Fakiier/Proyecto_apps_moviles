@@ -18,7 +18,7 @@ class GestionPuntosViewModel(
 
     fun cargar() = viewModelScope.launch {
         try { _puntos.value = repo.listar() }
-        catch (e: Exception) { _mensaje.value = "No se pudo conectar con el servidor" }
+        catch (e: Exception) { e.printStackTrace(); _mensaje.value = "No se pudo conectar con el servidor" }
     }
 
     fun guardar(id: Int?, codigo: String, granja: String, nombre: String, tipo: String) {
@@ -31,7 +31,7 @@ class GestionPuntosViewModel(
                 if (id == null) repo.crear(p) else repo.actualizar(id, p)
                 _mensaje.value = "Guardado"
                 cargar()
-            } catch (e: Exception) { _mensaje.value = "Error al guardar" }
+            } catch (e: Exception) { e.printStackTrace(); _mensaje.value = "Error al guardar" }
         }
     }
 
