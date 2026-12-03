@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit
 object ClienteApi {
 
     // Emulador: 10.0.2.2 es tu PC. En un celular real, usa la IP de tu PC en la misma red Wi-Fi.
-    const val URL_BASE = "http://192.168.100.7:8098/"
+    const val URL_BASE = "http://10.0.2.2:8098/"
 
     val api: CloroApi by lazy {
         val cliente = OkHttpClient.Builder()
