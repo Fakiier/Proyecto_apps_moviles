@@ -84,7 +84,7 @@ fun PuntosScreen(
                 }
             }
         }
-        if (usuario?.rol == Rol.JEFATURA) {
+        if (usuario?.rol == Rol.ADMINISTRADOR) {
             item {
                 Button(onClick = onGestionPuntos) { Text("Gestionar puntos") }
             }
