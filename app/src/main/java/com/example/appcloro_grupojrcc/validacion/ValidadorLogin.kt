@@ -16,4 +16,19 @@ object ValidadorLogin {
         if (texto.length < LARGO_MINIMO_CLAVE) return "La contraseña debe tener al menos $LARGO_MINIMO_CLAVE caracteres"
         return null
     }
+
+    const val LARGO_MINIMO_NOMBRE = 3
+
+    fun validarNombre(texto: String): String? {
+        val t = texto.trim()
+        if (t.isEmpty()) return "Ingresa tu nombre"
+        if (t.length < LARGO_MINIMO_NOMBRE) return "El nombre debe tener al menos $LARGO_MINIMO_NOMBRE letras"
+        return null
+    }
+
+    fun validarConfirmacion(clave: String, confirmacion: String): String? {
+        if (confirmacion.isEmpty()) return "Repite la contraseña"
+        if (clave != confirmacion) return "Las contraseñas no coinciden"
+        return null
+    }
 }

@@ -1,7 +1,10 @@
 package com.example.appcloro_grupojrcc.data.repository
 
+import com.example.appcloro_grupojrcc.data.model.Administrador
+import com.example.appcloro_grupojrcc.data.model.Jefatura
+import com.example.appcloro_grupojrcc.data.model.Operario
 import com.example.appcloro_grupojrcc.data.model.PuntoMedicion
-import com.example.appcloro_grupojrcc.data.model.Rol
+import com.example.appcloro_grupojrcc.data.model.Supervisor
 import com.example.appcloro_grupojrcc.data.model.Usuario
 
 class CloroRepository{
@@ -20,16 +23,32 @@ class CloroRepository{
         PuntoMedicion(12, "GC-04", "Granja Centro", "Línea de distribución", "Línea", 2.90, "22-10-2026 09:10")
     )
 
-    private val usuarios = listOf(
-        Usuario("operario1@cloro.cl", "1234", "Carlos Rojas", Rol.OPERARIO, listOf("Granja Norte")),
-        Usuario("operario2@cloro.cl", "1234", "Ana Pérez", Rol.OPERARIO, listOf("Granja Sur", "Granja Centro")),
-        Usuario("supervisor1@cloro.cl", "1234", "Luis Soto", Rol.SUPERVISOR, listOf("Granja Norte", "Granja Sur")),
-        Usuario("supervisor2@cloro.cl", "1234", "María Díaz", Rol.SUPERVISOR, listOf("Granja Centro")),
-        Usuario("jefatura@cloro.cl", "1234", "Pedro Vega", Rol.JEFATURA, listOf("Granja Norte", "Granja Sur", "Granja Centro")),
-        Usuario("admin@cloro.cl", "1234", "Sofía Muñoz", Rol.ADMINISTRADOR, listOf("Granja Norte", "Granja Sur", "Granja Centro"))
+    private val usuarios = mutableListOf<Usuario>(
+        Operario("operario1@cloro.cl", "1234", "Carlos Rojas", listOf("Granja Norte")),
+        Operario("operario2@cloro.cl", "1234", "Ana Pérez", listOf("Granja Sur", "Granja Centro")),
+        Supervisor("supervisor1@cloro.cl", "1234", "Luis Soto", listOf("Granja Norte", "Granja Sur")),
+        Supervisor("supervisor2@cloro.cl", "1234", "María Díaz", listOf("Granja Centro")),
+        Jefatura("jefatura@cloro.cl", "1234", "Pedro Vega", listOf("Granja Norte", "Granja Sur", "Granja Centro")),
+        Administrador("admin@cloro.cl", "1234", "Sofía Muñoz", listOf("Granja Norte", "Granja Sur", "Granja Centro"))
     )
 
     fun validarUsuario(correo: String, clave: String) =
         usuarios.find { it.correo == correo.trim() && it.clave == clave }
+
+    fun existeCorreo(correo: String) = usuarios.any { it.correo == correo.trim() }
+
+    // Agrega un usuario nuevo. Devuelve false si el correo ya estaba registrado.
+    fun registrarUsuario(usuario: Usuario): Boolean {
+        if (existeCorreo(usuario.correo)) return false
+        usuarios.add(usuario)
+        return true
+    }
+
+    // Cambia la contraseña del usuario con ese correo. Devuelve false si no existe.
+    fun cambiarClave(correo: String, nueva: String): Boolean {
+        val u = usuarios.find { it.correo == correo.trim() } ?: return false
+        u.clave = nueva
+        return true
+    }
 
 }

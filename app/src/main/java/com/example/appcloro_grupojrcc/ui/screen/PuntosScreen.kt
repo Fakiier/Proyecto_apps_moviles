@@ -34,6 +34,7 @@ fun PuntosScreen(
     onAlertas: () -> Unit = {},
     onPanel: () -> Unit = {},
     onGestionPuntos: () -> Unit = {},
+    onPerfil: () -> Unit = {},
     ultimas: List<Medicion> = emptyList(),
     pendientes: Int = 0,
     sincronizando: Boolean = false,
@@ -61,11 +62,18 @@ fun PuntosScreen(
                     Text(usuario?.nombre ?: "", style = MaterialTheme.typography.titleMedium)
                     Text(usuario?.rol?.name?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "")
                 }
-                OutlinedButton(
-                    onClick = onCerrarSesion,
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
-                    border = BorderStroke(1.dp, Color.White)
-                ) { Text("Salir") }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = onPerfil,
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                        border = BorderStroke(1.dp, Color.White)
+                    ) { Text("Perfil") }
+                    OutlinedButton(
+                        onClick = onCerrarSesion,
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                        border = BorderStroke(1.dp, Color.White)
+                    ) { Text("Salir") }
+                }
             }
         }
         item {
