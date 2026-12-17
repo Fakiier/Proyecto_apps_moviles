@@ -51,6 +51,8 @@ class AlertasRepositoryRoom(
         accionDao.marcarDeAlerta(alertaId, EstadoResolucion.RESUELTA)
     }
 
-    override suspend fun eliminarAccion(id: Int) {}
+    override suspend fun eliminarAccion(id: Int) {
+        accionDao.eliminar(id)
+    }
 
 }

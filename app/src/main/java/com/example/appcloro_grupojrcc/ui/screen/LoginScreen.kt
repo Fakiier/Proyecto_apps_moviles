@@ -2,7 +2,6 @@ package com.example.appcloro_grupojrcc.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,16 +11,15 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -40,30 +38,13 @@ import com.example.appcloro_grupojrcc.ui.viewmodel.LoginViewModel
 @Composable
 fun LoginScreen(
     vm: LoginViewModel = viewModel(),
-    onIngresar: (String, String) -> Boolean
+    onIngresar: (String, String) -> Boolean,
+    onRegistro: () -> Unit = {},
+    onRecuperar: () -> Unit = {}
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
 
-    val camposBlancos = OutlinedTextFieldDefaults.colors(
-        focusedTextColor = Color.White,
-        unfocusedTextColor = Color.White,
-        focusedLabelColor = Color.White,
-        unfocusedLabelColor = Color(0xFFC5D3E8),
-        focusedBorderColor = Color.White,
-        unfocusedBorderColor = Color(0xFF8FA6C4),
-        cursorColor = Color.White,
-        focusedLeadingIconColor = Color.White,
-        unfocusedLeadingIconColor = Color(0xFFC5D3E8),
-        focusedTrailingIconColor = Color.White,
-        unfocusedTrailingIconColor = Color(0xFFC5D3E8),
-        errorTextColor = Color.White,
-        errorLabelColor = Color(0xFFFFB4AB),
-        errorBorderColor = Color(0xFFFFB4AB),
-        errorLeadingIconColor = Color(0xFFFFB4AB),
-        errorTrailingIconColor = Color(0xFFFFB4AB),
-        errorCursorColor = Color(0xFFFFB4AB),
-        errorSupportingTextColor = Color(0xFFFFB4AB)
-    )
+    val camposBlancos = coloresCampos()
 
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -118,17 +99,9 @@ fun LoginScreen(
             ),
             modifier = Modifier.fillMaxWidth()
         ) { Text("Ingresar") }
-    }
-}
 
-@Composable
-private fun MensajeError(texto: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Icon(Icons.Default.Warning, contentDescription = null, tint = Color(0xFFFFB4AB))
-        Text(texto, color = Color(0xFFFFB4AB))
+        TextButton(onClick = onRegistro) { Text("Crear cuenta", color = Color.White) }
+        TextButton(onClick = onRecuperar) { Text("¿Olvidaste tu contraseña?", color = Color.White) }
     }
 }
 
@@ -137,7 +110,7 @@ private fun MensajeError(texto: String) {
 fun LoginPreview() {
     AppCloro_GrupoJRCCTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            LoginScreen { _, _ -> false }
+            LoginScreen(onIngresar = { _, _ -> false })
         }
     }
 }

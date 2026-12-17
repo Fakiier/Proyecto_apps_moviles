@@ -23,4 +23,8 @@ object Rutas {
 
     const val GESTION_PUNTOS = "gestion_puntos"
 
+    const val REGISTRO_USUARIO = "registro_usuario"
+    const val RECUPERAR_CLAVE = "recuperar_clave"
+    const val PERFIL = "perfil"
+
 }

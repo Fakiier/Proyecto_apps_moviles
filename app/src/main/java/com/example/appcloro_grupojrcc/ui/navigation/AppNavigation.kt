@@ -13,8 +13,11 @@ import com.example.appcloro_grupojrcc.ui.screen.DetalleScreen
 import com.example.appcloro_grupojrcc.ui.screen.HistorialScreen
 import com.example.appcloro_grupojrcc.ui.screen.LoginScreen
 import com.example.appcloro_grupojrcc.ui.screen.PanelJefaturaScreen
+import com.example.appcloro_grupojrcc.ui.screen.PerfilScreen
 import com.example.appcloro_grupojrcc.ui.screen.PuntosScreen
+import com.example.appcloro_grupojrcc.ui.screen.RecuperarClaveScreen
 import com.example.appcloro_grupojrcc.ui.screen.RegistroMedicionScreen
+import com.example.appcloro_grupojrcc.ui.screen.RegistroUsuarioScreen
 import com.example.appcloro_grupojrcc.ui.viewmodel.CloroViewModel
 import android.app.Application
 import androidx.compose.ui.platform.LocalContext
@@ -86,7 +89,19 @@ fun AppNavigation(){
                 val ok = vm.iniciarSesion(correo, clave)
                 if (ok) nav.navigate(Rutas.PUNTOS) { popUpTo(Rutas.LOGIN) {inclusive = true } }
                 ok
-            })
+            },
+                onRegistro = { nav.navigate(Rutas.REGISTRO_USUARIO) },
+                onRecuperar = { nav.navigate(Rutas.RECUPERAR_CLAVE) }
+            )
+        }
+        composable(Rutas.REGISTRO_USUARIO) {
+            RegistroUsuarioScreen(onRegistrar = vm::registrar, onVolver = { nav.popBackStack() })
+        }
+        composable(Rutas.RECUPERAR_CLAVE) {
+            RecuperarClaveScreen(onCambiarClave = vm::recuperarClave, onVolver = { nav.popBackStack() })
+        }
+        composable(Rutas.PERFIL) {
+            PerfilScreen(vm, onVolver = { nav.popBackStack() })
         }
         composable (Rutas.PUNTOS) {
             PuntosScreen(
@@ -99,6 +114,7 @@ fun AppNavigation(){
                 onAlertas = { nav.navigate(Rutas.ALERTAS) },
                 onPanel = { nav.navigate(Rutas.PANEL) },
                 onGestionPuntos = { nav.navigate(Rutas.GESTION_PUNTOS) },
+                onPerfil = { nav.navigate(Rutas.PERFIL) },
                 ultimas = ultimas,
                 pendientes = pendientes,
                 sincronizando = sincronizando,
