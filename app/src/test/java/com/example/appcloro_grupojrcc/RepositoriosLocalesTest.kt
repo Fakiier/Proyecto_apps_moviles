@@ -71,6 +71,11 @@ class RepositoriosLocalesTest {
         coVerify { accionDao.insertar(any()) }
     }
 
+    @Test fun eliminarAccionLaBorraDelDao() = runTest {
+        alertasRepo.eliminarAccion(7)
+        coVerify { accionDao.eliminar(7) }
+    }
+
     @Test fun cerrarCierraAlertaYResuelveAcciones() = runTest {
         alertasRepo.cerrar(5, "Pedro")
         coVerify { alertaDao.cerrar(5, any(), "Pedro") }
